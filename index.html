@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO APP</title>
+</head>
+<body>
+
+    <h1>TODO APP</h1>
+
+    <input type="text" id="eventInput" placeholder="Enter an event">
+    <button id="addButton">Add</button>
+
+    <div id="eventBox"></div>
+
+    <script>
+        // Array to store events
+        let events = [];
+
+        // Get HTML elements by ID
+        let eventInput = document.getElementById("eventInput");
+        let addButton = document.getElementById("addButton");
+        let eventBox = document.getElementById("eventBox");
+
+        // Function to display events
+        function render() {
+            eventBox.innerHTML = "";
+
+            for (let i = 0; i < events.length; i++) {
+                let eventElement = document.createElement("p");
+                eventElement.textContent = events[i];
+                eventBox.appendChild(eventElement);
+            }
+        }
+
+        // Add an event when the button is clicked
+        addButton.addEventListener("click", function() {
+            let eventText = eventInput.value.trim();
+
+            if (eventText !== "") {
+                events.push(eventText);
+                eventInput.value = "";
+                render();
+            }
+        });
+    </script>
+
+</body>
+</html>
+
